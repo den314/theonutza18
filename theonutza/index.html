@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Theona's 18th Birthday ❤️</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-glow: #ff9a9e;
+            --secondary-glow: #fad0c4;
+            --accent: #ff007a;
+            --glass: rgba(255, 255, 255, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* Animated Gradient Background */
+            background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #a18cd1, #fbc2eb);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Floating Sparkles Overlay */
+        #canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            width: 90%;
+            max-width: 800px;
+            padding: 50px 30px;
+            border-radius: 40px;
+            background: var(--glass);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.1);
+            text-align: center;
+            color: #fff;
+            animation: containerAppear 1.2s ease-out;
+        }
+
+        @keyframes containerAppear {
+            from { opacity: 0; transform: scale(0.9) translateY(30px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 8vw, 3.5rem);
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.1);
+            letter-spacing: -1px;
+        }
+
+        .subtitle {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            margin-bottom: 40px;
+            color: #fff;
+            opacity: 0.9;
+        }
+
+        /* Countdown Styling */
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .box {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 20px;
+            min-width: 100px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .box:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .number {
+            font-size: 2.5rem;
+            font-weight: 600;
+            display: block;
+            line-height: 1;
+        }
+
+        .label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 8px;
+            opacity: 0.8;
+        }
+
+        /* Birthday Reveal Section */
+        .hidden { display: none; }
+        
+        #birthday {
+            animation: fadeIn 2s ease;
+        }
+
+        .message {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin: 25px auto;
+            max-width: 600px;
+            font-weight: 300;
+        }
+
+        .button {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 18px 45px;
+            border-radius: 50px;
+            text-decoration: none;
+            background: #fff;
+            color: #ff4d94;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: all 0.4s;
+            box-shadow: 0 15px 35px rgba(255, 77, 148, 0.3);
+            border: none;
+            cursor: pointer;
+        }
+
+        .button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 40px rgba(255, 77, 148, 0.5);
+            background: #ff4d94;
+            color: #fff;
+        }
+
+        /* Decorative Elements */
+        .heart {
+            position: absolute;
+            color: white;
+            pointer-events: none;
+            z-index: 0;
+            filter: drop-shadow(0 0 5px rgba(255,255,255,0.5));
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { transform: translateY(-20vh) rotate(360deg); opacity: 0; }
+        }
+
+        @media (max-width: 600px) {
+            .container { padding: 30px 20px; width: 95%; }
+            .box { min-width: 70px; padding: 15px 10px; }
+            .number { font-size: 1.5rem; }
+            .subtitle { font-size: 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="hearts-container"></div>
+
+    <div class="container">
+        <!-- Countdown View -->
+        <div id="countdownSection">
+            <h1>Theona is turning 18...</h1>
+            <p class="subtitle">Te asteapta ceva special, nu te astepti lol</p>
+            
+            <div class="countdown">
+                <div class="box">
+                    <span class="number" id="days">00</span>
+                    <span class="label">Days</span>
+                </div>
+                <div class="box">
+                    <span class="number" id="hours">00</span>
+                    <span class="label">Hrs</span>
+                </div>
+                <div class="box">
+                    <span class="number" id="minutes">00</span>
+                    <span class="label">Min</span>
+                </div>
+                <div class="box">
+                    <span class="number" id="seconds">00</span>
+                    <span class="label">Sec</span>
+                </div>
+            </div>
+            <p style="margin-top: 30px; font-style: italic; opacity: 0.7; font-size: 0.9rem;">
+                Rabdare, tinere padawan ❤️
+            </p>
+        </div>
+
+        <!-- Birthday Reveal View -->
+        <div id="birthday" class="hidden">
+            <h1>La multi ani, theonutzo ✨</h1>
+            <p class="message">
+                Theonutza a facut IN SFARSIT 18 ani!!
+                Pentru persoana cu care am trecut prin atatea, desi tu iti amintesti mult mai bine decat mine absolut tot, ti-am pregatit ceva:
+            </p>
+            <a class="button" href="https://www.google.com/maps/d/u/0/edit?mid=1e6-OaBzNpYkarSjGh2G9qpisOJTqHyw&usp=sharing" target="_blank">
+                🗺️ OPEN OUR MEMORY MAP
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // TARGET DATE: Set this to your friend's birthday!
+        const unlockDate = new Date("July 31, 2026 00:00:00").getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = unlockDate - now;
+
+            if (distance <= 0) {
+                document.getElementById("countdownSection").classList.add("hidden");
+                document.getElementById("birthday").classList.remove("hidden");
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").textContent = String(days).padStart(2, '0');
+            document.getElementById("hours").textContent = String(hours).padStart(2, '0');
+            document.getElementById("minutes").textContent = String(minutes).padStart(2, '0');
+            document.getElementById("seconds").textContent = String(seconds).padStart(2, '0');
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // Create Floating Particles
+        const container = document.getElementById('hearts-container');
+        const emojis = ['❤️', '✨', '🌸', '🎂', '🥂'];
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 5 + 5) + 's';
+            heart.style.fontSize = (Math.random() * 15 + 15) + 'px';
+            heart.style.opacity = Math.random();
+            
+            container.appendChild(heart);
+
+            // Remove element after animation to keep DOM clean
+            setTimeout(() => {
+                heart.remove();
+            }, 10000);
+        }
+
+        setInterval(createHeart, 400);
+    </script>
+</body>
+</html>
